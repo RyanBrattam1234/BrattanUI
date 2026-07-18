@@ -1,35 +1,34 @@
-# BrattanUI
 # Void Menu — Dokumentation
 
-Diese Dokumentation basiert auf dem tatsächlichen Quellcode der Library (ein modifizierter Fork von Orion Lib) und beschreibt alle Funktionen, inklusive der Erweiterungen, die im Original-Orion nicht existieren.
+Diese Dokumentation basiert auf dem tatsächlichen Quellcode der Library (ein modifizierter Fork von **Orion Lib**) und beschreibt alle Funktionen, inklusive der Erweiterungen, die im Original-Orion nicht existieren.
 
 ---
 
 ## Inhaltsverzeichnis
 
-1. [Fenster erstellen](#fenster-erstellen)
-2. [Tabs erstellen](#tabs-erstellen)
-3. [Tab-Sections (Trenner)](#tab-sections-trenner)
-4. [Tab-Groups (klappbare Gruppen)](#tab-groups-klappbare-gruppen)
-5. [Sections innerhalb eines Tabs](#sections-innerhalb-eines-tabs)
-6. [Benachrichtigungen](#benachrichtigungen)
-7. [Elemente](#elemente)
-   - [Label](#label)
-   - [Paragraph](#paragraph)
-   - [Button](#button)
-   - [Toggle](#toggle)
-   - [Slider](#slider)
-   - [Dropdown](#dropdown)
-   - [Bind (Keybind)](#bind-keybind)
-   - [Textbox](#textbox)
-   - [Colorpicker](#colorpicker)
-8. [Description / Tooltips](#description--tooltips)
-9. [Flags & Config-System](#flags--config-system)
-10. [Theme-System](#theme-system)
-11. [Schriftarten (Fonts)](#schriftarten-fonts)
-12. [Tabs per Drag & Drop verschieben](#tabs-per-drag--drop-verschieben)
-13. [UI-Steuerung (Minimieren / Schließen / Mobile)](#ui-steuerung-minimieren--schließen--mobile)
-14. [Unterschiede zur originalen Orion-Doku](#unterschiede-zur-originalen-orion-doku)
+- [Fenster erstellen](#fenster-erstellen)
+- [Tabs erstellen](#tabs-erstellen)
+- [Tab-Sections (Trenner)](#tab-sections-trenner)
+- [Tab-Groups (klappbare Gruppen)](#tab-groups-klappbare-gruppen)
+- [Sections innerhalb eines Tabs](#sections-innerhalb-eines-tabs)
+- [Benachrichtigungen](#benachrichtigungen)
+- [Elemente](#elemente)
+  - [Label](#label)
+  - [Paragraph](#paragraph)
+  - [Button](#button)
+  - [Toggle](#toggle)
+  - [Slider](#slider)
+  - [Dropdown](#dropdown)
+  - [Bind (Keybind)](#bind-keybind)
+  - [Textbox](#textbox)
+  - [Colorpicker](#colorpicker)
+- [Description / Tooltips](#description--tooltips)
+- [Flags & Config-System](#flags--config-system)
+- [Theme-System](#theme-system)
+- [Schriftarten (Fonts)](#schriftarten-fonts)
+- [Tabs per Drag & Drop verschieben](#tabs-per-drag--drop-verschieben)
+- [UI-Steuerung (Minimieren / Schließen / Mobile)](#ui-steuerung-minimieren--schließen--mobile)
+- [Unterschiede zur originalen Orion-Doku](#unterschiede-zur-originalen-orion-doku)
 
 ---
 
@@ -53,18 +52,18 @@ local Window = Library:MakeWindow({
 
 | Feld | Typ | Standard | Beschreibung |
 |---|---|---|---|
-| `Name` | string | `"Void Menu"` | Titel des Fensters (oben links, groß) |
-| `HidePremium` | bool | `false` | Blendet den "No Vip"-Text unter dem Profilbild aus |
-| `SaveConfig` | bool | `false` | Aktiviert das automatische Laden/Speichern der Config |
-| `ConfigFile` | string | `Name .. ".json"` | Dateiname der Config (⚠️ **kein Ordner** wie bei Orion, sondern direkt ein Dateiname) |
-| `IntroEnabled` | bool | `true` | Zeigt beim Start eine Lade-Animation mit Fortschrittsbalken (0–100 %) |
-| `IntroText` | string | `"Launching Void Menu..."` | Text während der Intro-Animation |
-| `IntroIcon` | string | Standard-Icon | Icon während der Intro-Animation |
-| `IntroToggleIcon` | string | Standard-Icon | Icon des mobilen "Wieder öffnen"-Buttons |
-| `ShowIcon` / `Icon` | bool / string | `false` / Standard-Icon | (aktuell ungenutzt in der Fenster-Erstellung, für zukünftige Icon-Anzeige reserviert) |
-| `CloseCallback` | function | `function() end` | Wird ausgeführt, sobald der Nutzer das Fenster schließt (X-Button) |
+| `Name` | `string` | `"Void Menu"` | Titel des Fensters (oben links, groß) |
+| `HidePremium` | `bool` | `false` | Blendet den „No Vip"-Text unter dem Profilbild aus |
+| `SaveConfig` | `bool` | `false` | Aktiviert das automatische Laden/Speichern der Config |
+| `ConfigFile` | `string` | `Name .. ".json"` | Dateiname der Config (⚠️ kein Ordner wie bei Orion, sondern direkt ein Dateiname) |
+| `IntroEnabled` | `bool` | `true` | Zeigt beim Start eine Lade-Animation mit Fortschrittsbalken (0–100 %) |
+| `IntroText` | `string` | `"Launching Void Menu..."` | Text während der Intro-Animation |
+| `IntroIcon` | `string` | Standard-Icon | Icon während der Intro-Animation |
+| `IntroToggleIcon` | `string` | Standard-Icon | Icon des mobilen „Wieder öffnen"-Buttons |
+| `ShowIcon` / `Icon` | `bool` / `string` | `false` / Standard-Icon | (aktuell ungenutzt in der Fenster-Erstellung, für zukünftige Icon-Anzeige reserviert) |
+| `CloseCallback` | `function` | `function() end` | Wird ausgeführt, sobald der Nutzer das Fenster schließt (X-Button) |
 
-> Die Library räumt beim Start automatisch alte Instanzen mit demselben Namensmuster in `CoreGui` auf (`Library:CleanupInstance`).
+> **Hinweis:** Die Library räumt beim Start automatisch alte Instanzen mit demselben Namensmuster in `CoreGui` auf (`Library:CleanupInstance`).
 
 ---
 
@@ -80,9 +79,9 @@ local Tab, TabFrame, TabContainer = Window:MakeTab({
 
 | Feld | Typ | Beschreibung |
 |---|---|---|
-| `Name` | string | Name des Tabs |
-| `Icon` | string | Asset-ID des Icons links neben dem Namen |
-| `PremiumOnly` | bool | Wenn `true`, wird der Tab-Inhalt durch eine "Unauthorised Access"-Meldung ersetzt und alle `Add...`-Funktionen werden zu No-Ops |
+| `Name` | `string` | Name des Tabs |
+| `Icon` | `string` | Asset-ID des Icons links neben dem Namen |
+| `PremiumOnly` | `bool` | Wenn `true`, wird der Tab-Inhalt durch eine „Unauthorised Access"-Meldung ersetzt und alle `Add...`-Funktionen werden zu No-Ops |
 
 `MakeTab` gibt drei Werte zurück: die Element-Funktionen (`Tab:AddButton`, …), das Tab-Button-Frame und den Container, in dem die Elemente liegen.
 
@@ -107,7 +106,7 @@ Jeder danach erstellte Tab wird automatisch der zuletzt aufgerufenen Section zug
 
 ## Tab-Groups (klappbare Gruppen)
 
-Im Gegensatz zu `TabSection` sind Gruppen **klickbar und klappbar**:
+Im Gegensatz zu `TabSection` sind Gruppen klickbar und klappbar:
 
 ```lua
 local Group = Window:MakeTabGroup({
@@ -121,8 +120,8 @@ Group:MakeTab({Name = "Credits"})
 
 | Feld | Typ | Beschreibung |
 |---|---|---|
-| `Name` | string | Titel der Gruppe (wird in Großbuchstaben angezeigt) |
-| `Collapsed` | bool | Startzustand der Gruppe |
+| `Name` | `string` | Titel der Gruppe (wird in Großbuchstaben angezeigt) |
+| `Collapsed` | `bool` | Startzustand der Gruppe |
 
 Ein Klick auf den Gruppentitel klappt alle enthaltenen Tabs ein/aus.
 
@@ -141,21 +140,41 @@ Erstellt eine Überschrift mit farbigem Strich links, Elemente werden darunter a
 
 ## Benachrichtigungen
 
+Das Notification-System wurde vollständig überarbeitet und bietet jetzt ein modernes, visuelles Feedback-Erlebnis.
+
 ```lua
 Library:MakeNotification({
-    Name    = "Titel!",
-    Content = "Inhalt der Nachricht...",
-    Image   = "rbxassetid://4384403532",
-    Time    = 5,
+    Name     = "Titel!",
+    Content  = "Inhalt der Nachricht...",
+    Type     = "Info",        -- Info | Success | Warning | Error
+    Position = "BottomRight", -- siehe unten
+    Image    = "rbxassetid://4384403532",
+    Time     = 5,
 })
 ```
 
+### Neues Design & Verhalten
+
+- **Moderne Karte:** Abgerundete Ecken (CornerRadius 14) mit dezentem weißem Stroke – kein kantiger Look mehr.
+- **Farbiger Icon-Kreis:** Links neben dem Titel wird ein Kreis mit der Akzentfarbe des gewählten Typs angezeigt (inkl. passendem Symbol).
+- **Fortschrittsbalken:** Ein dünner Balken am unteren Rand läuft über die eingestellte `Time` hinweg ab und zeigt visuell an, wie lange die Nachricht noch eingeblendet bleibt.
+- **Manuelles Schließen:** Ein X-Button oben rechts erlaubt es, die Notification jederzeit sofort zu entfernen.
+- **Sanfte Animationen:** Die Ein- und Ausblendung erfolgt per weichem Slide-in/Slide-out mit Fade-Effekt (Back-Easing) – kein hartes Ein- und Ausklappen mehr.
+
+### Parameter im Detail
+
 | Feld | Typ | Standard | Beschreibung |
 |---|---|---|---|
-| `Name` | string | `"Notification"` | Titel |
-| `Content` | string | `"Test"` | Nachrichtentext |
-| `Image` | string | Standard-Icon | Icon links oben |
-| `Time` | number | `15` | Anzeigedauer in Sekunden |
+| `Name` | `string` | `"Notification"` | Fetter Titel der Nachricht |
+| `Content` | `string` | `"Test"` | Beschreibungstext (wird automatisch umgebrochen) |
+| `Type` | `string` | `"Info"` | Legt die Akzentfarbe und das Icon fest. Mögliche Werte: `"Info"`, `"Success"`, `"Warning"`, `"Error"` |
+| `Position` | `string` | `"BottomRight"` | Bestimmt, in welcher Ecke/Seite die Nachricht erscheint. Mögliche Werte: `"TopLeft"`, `"TopRight"`, `"TopCenter"`, `"BottomLeft"`, `"BottomCenter"`, `"BottomRight"` |
+| `Image` | `string` | (typabhängig) | Optionale Asset-ID für ein eigenes Icon (überschreibt das Typ-Icon) |
+| `Time` | `number` | `5` | Anzeigedauer in Sekunden (während der der Fortschrittsbalken läuft) |
+
+### Stapel-Verhalten (Stacking)
+
+Jede der sechs `Position`-Optionen besitzt ihren eigenen Container. Das bedeutet: Mehrere Notifications an derselben Position werden automatisch sauber übereinander gestapelt (z. B. `BottomRight` stapelt nach oben, `TopLeft` stapelt nach unten), ohne dass sie sich mit Nachrichten an anderen Ecken überschneiden.
 
 ---
 
@@ -237,7 +256,7 @@ MyDropdown:Set("Option 2")
 MyDropdown:Refresh({"Neu 1", "Neu 2"}, true) -- true = alte Optionen löschen
 ```
 
-Bei mehr als 5 Optionen wird die Liste automatisch scrollbar statt das Dropdown unendlich zu vergrößern.
+> Bei mehr als 5 Optionen wird die Liste automatisch scrollbar statt das Dropdown unendlich zu vergrößern.
 
 ### Bind (Keybind)
 
@@ -254,7 +273,7 @@ local MyBind = Section:AddBind({
 MyBind:Set(Enum.KeyCode.Q)
 ```
 
-> **Neu gegenüber Orion:** Neben der Bind-Box gibt es einen roten **"×"-Reset-Button**, mit dem der Bind sofort auf `Enum.KeyCode.Unknown` zurückgesetzt werden kann.
+> **Neu gegenüber Orion:** Neben der Bind-Box gibt es einen roten „×"-Reset-Button, mit dem der Bind sofort auf `Enum.KeyCode.Unknown` zurückgesetzt werden kann.
 
 ### Textbox
 
@@ -285,13 +304,13 @@ local MyColorpicker = Section:AddColorpicker({
 MyColorpicker:Set(Color3.fromRGB(0, 255, 0))
 ```
 
-Klick auf die Farbbox klappt einen Hue-/Sättigungs-Bereich zum Auswählen der Farbe aus.
+> Klick auf die Farbbox klappt einen Hue-/Sättigungs-Bereich zum Auswählen der Farbe aus.
 
 ---
 
 ## Description / Tooltips
 
-**Neu gegenüber Orion.** Jedes Element akzeptiert ein optionales Feld `Description`. Ist es gesetzt, erscheint neben dem Namen ein kleines **"?"-Icon**; beim Hovern über das Element (oder das "?" selbst) wird ein Tooltip mit dem Beschreibungstext eingeblendet.
+Neu gegenüber Orion. Jedes Element akzeptiert ein optionales Feld `Description`. Ist es gesetzt, erscheint neben dem Namen ein kleines „?"-Icon; beim Hovern über das Element (oder das „?" selbst) wird ein Tooltip mit dem Beschreibungstext eingeblendet.
 
 ```lua
 Section:AddToggle({
@@ -318,25 +337,26 @@ Tab:AddToggle({
 print(Library.Flags["toggle"].Value)
 ```
 
-Funktioniert mit: **Toggle, Slider, Dropdown, Bind, Colorpicker.**
+Funktioniert mit: **Toggle, Slider, Dropdown, Bind, Colorpicker**.
 
 Damit Configs funktionieren:
+
 1. `SaveConfig = true` und `ConfigFile = "name.json"` im `MakeWindow`-Call setzen.
 2. Bei jedem zu speichernden Element `Save = true` und `Flag = "eindeutigerName"` angeben.
-3. Speichern erfolgt automatisch bei jeder Wertänderung (`Library:SaveConfig`), Laden automatisch beim Fenster-Start (`Library:LoadConfig`).
 
-> Zusätzlich zu den Flag-Werten speichert die Config auch `__theme`, `__font` und `__customAccent` (siehe Theme-System).
+Speichern erfolgt automatisch bei jeder Wertänderung (`Library:SaveConfig`), Laden automatisch beim Fenster-Start (`Library:LoadConfig`).
+
+> Zusätzlich zu den Flag-Werten speichert die Config auch `__theme`, `__font` und `__customAccent` (siehe [Theme-System](#theme-system)).
 
 ---
 
 ## Theme-System
 
-**Komplett neu gegenüber Orion.** Über den Theme-Button (Regler-Icon in der Titelleiste) öffnet sich ein eingebauter, versteckter "Theme"-Tab mit zwei Sections:
+Komplett neu gegenüber Orion. Über den Theme-Button (Regler-Icon in der Titelleiste) öffnet sich ein eingebauter, versteckter „Theme"-Tab mit zwei Sections:
 
 ### Presets
 
-Vordefinierte Themes, wählbar per Dropdown:
-`Default, Black, White, Gray, Blue, Purple, Red`
+Vordefinierte Themes, wählbar per Dropdown: `Default`, `Black`, `White`, `Gray`, `Blue`, `Purple`, `Red`
 
 ```lua
 Library.SelectedTheme = "Blue"
@@ -344,7 +364,7 @@ Library.SelectedTheme = "Blue"
 
 ### Custom Color
 
-Ein Colorpicker generiert aus einer beliebigen Akzentfarbe automatisch ein vollständiges Theme (Hell-/Dunkel-Abstufungen, Text-/Rahmenfarben) via `GenerateThemeFromAccent`. Ein "Reset Custom Color"-Button setzt alles wieder auf `Default` zurück.
+Ein Colorpicker generiert aus einer beliebigen Akzentfarbe automatisch ein vollständiges Theme (Hell-/Dunkel-Abstufungen, Text-/Rahmenfarben) via `GenerateThemeFromAccent`. Ein „Reset Custom Color"-Button setzt alles wieder auf Default zurück.
 
 Beide Einstellungen werden bei `SaveConfig = true` persistent gespeichert und beim nächsten Start automatisch wiederhergestellt.
 
@@ -352,7 +372,7 @@ Beide Einstellungen werden bei `SaveConfig = true` persistent gespeichert und be
 
 ## Schriftarten (Fonts)
 
-**Neu gegenüber Orion.** Ebenfalls im Theme-Tab, Section "Text": ein Dropdown zur Auswahl der globalen Schriftart, live angewendet auf alle Texte:
+Neu gegenüber Orion. Ebenfalls im Theme-Tab, Section „Text": ein Dropdown zur Auswahl der globalen Schriftart, live angewendet auf alle Texte:
 
 ```
 FredokaOne, Gotham, GothamMedium, GothamSemibold,
@@ -370,21 +390,21 @@ Wird ebenfalls über die Config gespeichert (`__font`).
 
 ## Tabs per Drag & Drop verschieben
 
-**Neu gegenüber Orion.** In der linken Tab-Leiste kann ein Tab per Klick-und-Halten (≈0,25 s) gegriffen und verschoben werden:
+Neu gegenüber Orion. In der linken Tab-Leiste kann ein Tab per Klick-und-Halten (≈0,25 s) gegriffen und verschoben werden:
 
-- **Auf einen anderen Tab ziehen** → tauscht die Reihenfolge und übernimmt ggf. dessen Gruppen-Zugehörigkeit.
-- **Auf eine Gruppen-Überschrift ziehen** → verschiebt den Tab in diese Gruppe.
+- Auf einen anderen Tab ziehen → tauscht die Reihenfolge und übernimmt ggf. dessen Gruppen-Zugehörigkeit.
+- Auf eine Gruppen-Überschrift ziehen → verschiebt den Tab in diese Gruppe.
 
-Während des Ziehens erscheint ein halbtransparenter "Ghost"-Rahmen mit dem Tab-Namen, der der Maus folgt.
+Während des Ziehens erscheint ein halbtransparenter „Ghost"-Rahmen mit dem Tab-Namen, der der Maus folgt.
 
 ---
 
 ## UI-Steuerung (Minimieren / Schließen / Mobile)
 
 - **Minimieren-Button:** schrumpft das Fenster auf die reine Titelleiste; ein erneuter Klick stellt die volle Größe wieder her.
-- **Schließen-Button (X):** blendet das gesamte Fenster aus, zeigt eine Benachrichtigung ("Press Left Control to reopen the interface") und ruft `CloseCallback` auf.
+- **Schließen-Button (X):** blendet das gesamte Fenster aus, zeigt eine Benachrichtigung („Press Left Control to reopen the interface") und ruft `CloseCallback` auf.
 - **Left Control:** öffnet das Fenster wieder, wenn es über den X-Button geschlossen wurde.
-- **Mobile:** Auf Touch-Geräten erscheint beim Schließen automatisch ein runder "Wieder öffnen"-Button oben in der Bildschirmmitte.
+- **Mobile:** Auf Touch-Geräten erscheint beim Schließen automatisch ein runder „Wieder öffnen"-Button oben in der Bildschirmmitte.
 - **Fenster verschieben:** Klick-und-Ziehen auf der Titelleiste (`DragPoint`) bewegt das gesamte Fenster mit sanfter Tween-Animation.
 
 ---
@@ -396,13 +416,12 @@ Während des Ziehens erscheint ein halbtransparenter "Ghost"-Rahmen mit dem Tab-
 | `ConfigFolder` (Ordner) | `ConfigFile` (direkter Dateiname) |
 | `OrionLib:Init()` am Skriptende erforderlich | Nicht vorhanden — Fenster ist sofort nach `MakeWindow` einsatzbereit |
 | `OrionLib:Destroy()` als öffentliche Funktion | Nicht vorhanden; Aufräumen geschieht automatisch, sobald `Library:IsRunning()` `false` zurückgibt (z. B. beim erneuten Ausführen des Skripts) |
-| Kein Tooltip-System | `Description`-Feld + "?"-Icon bei jedem Element |
+| Kein Tooltip-System | `Description`-Feld + „?"-Icon bei jedem Element |
+| Einfache, eckige Notifications ohne Fortschrittsbalken und nur an einer festen Position | Komplett überarbeitetes Notification-System mit modernem Design, Fortschrittsbalken, X-Button, 4 visuellen Typen (Info, Success, Warning, Error) sowie 6 wählbaren Positionen inklusive eigenem Stapel-Verhalten pro Position |
 | Kein Theme-System | Presets + Custom-Accent-Farbgenerator |
 | Keine Font-Auswahl | 11 wählbare Schriftarten, live anwendbar |
 | Keine Tab-Gruppen | `TabSection` (statisch) und `MakeTabGroup` (klappbar) |
 | Keine Tab-Sortierung | Drag & Drop zum Umsortieren/Gruppieren von Tabs |
-| Kein Bind-Reset | "×"-Button neben jedem Keybind |
+| Kein Bind-Reset | „×"-Button neben jedem Keybind |
 
----
-
-*Diese Dokumentation wurde direkt aus dem Quellcode der Library abgeleitet und spiegelt den tatsächlichen Funktionsumfang wider, nicht die ursprüngliche Orion-Version.*
+> Diese Dokumentation wurde direkt aus dem Quellcode der Library abgeleitet und spiegelt den tatsächlichen Funktionsumfang wider, nicht die ursprüngliche Orion-Version.
